@@ -219,8 +219,18 @@ exports.updateProfile = async (req, res) => {
       updates.profilePhoto = profilePhoto.trim().slice(0, 2000);
     }
     if (interests !== undefined) {
-      if (!Array.isArray(interests) || interests.some((item) => typeof item !== "string")) return res.status(400).json({ message: "Interests must be a list of text values" });
-      updates.interests = [...new Set(interests.map((item) => item.trim()).filter(Boolean))].slice(0, 20);
+      if (
+        !Array.isArray(interests) ||
+        interests.some((item) => typeof item !== "string")
+      ) {
+        return res.status(400).json({
+          message: "Interests must be a list of text values",
+        });
+      }
+
+      updates.interests = [
+        ...new Set(interests.map((item) => item.trim()).filter(Boolean)),
+      ].slice(0, 20);
     }
     if (isProfilePublic !== undefined) {
       if (typeof isProfilePublic !== "boolean") return res.status(400).json({ message: "Profile visibility must be true or false" });

@@ -1,4 +1,3 @@
-
 const jwt = require("jsonwebtoken");
 const User = require("../models/user");
 
@@ -26,7 +25,7 @@ async function authMiddleware(req, res, next) {
     }
 
     req.user = user;
-    next();
+    return next();
   } catch (error) {
     return res.status(401).json({
       message: "Invalid or expired token",

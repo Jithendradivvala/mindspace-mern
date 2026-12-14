@@ -151,8 +151,6 @@ export default function Profile() {
   function updateField(field, value) {
     setProfile((current) => ({ ...current, [field]: value }));
   }
-
-  
 async function saveProfile(event) {
   event?.preventDefault();
   setSaving(true);
