@@ -10,6 +10,7 @@ const collaborationRoutes = require("./routes/collaborationRoutes");
 const aiRoutes = require("./routes/aiRoutes");
 const supabase = require("./config/supabase");
 
+const userRoutes = require("./routes/userRoutes");
 const app = express();
 
 app.use(cors());
@@ -62,6 +63,8 @@ app.use("/api/blogs", blogRoutes);
 app.use("/api/collaborations", collaborationRoutes);
 app.use("/api/ai", aiRoutes);
 
+app.use("/api/users", userRoutes);
+// Member 3's routes will be mounted here after integration.
 const PORT = process.env.PORT || 5000;
 
 async function startServer() {
